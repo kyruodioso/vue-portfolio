@@ -9,6 +9,11 @@ lerna-debug.log*
 
 node_modules
 .DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.*.local
 dist
 dist-ssr
 coverage
