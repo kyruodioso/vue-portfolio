@@ -1,29 +1,59 @@
 <script setup>
-import {useTheme} from '../composables/useThemes'
+import { useTheme } from '../composables/useThemes'
+import { useFlash } from '../composables/useFlash'
 
 const { currentTheme, toggleTheme } = useTheme()
+const { triggerFlash } = useFlash()
+
+function handleToggle() {
+  triggerFlash(toggleTheme)
+}
 </script>
 
 <template>
-  <button @click="toggleTheme" class="theme-btn" :title="currentTheme === 'light' ? 'Modo Oscuro' : 'Modo Claro'">
-    <span v-if="currentTheme === 'light'">🌙 Oscuro</span>
-    <span v-else>☀️ Claro</span>
+  <button @click="handleToggle" class="rpg-btn" :title="currentTheme === 'dark' ? 'Switch to Day Mode' : 'Switch to Night Mode'">
+    <span class="bracket">[</span>
+    <span class="theme-icon">{{ currentTheme === 'dark' ? '☀' : '☽' }}</span>
+    <span class="theme-label">{{ currentTheme === 'dark' ? 'DAY' : 'NITE' }}</span>
+    <span class="bracket">]</span>
   </button>
 </template>
 
 <style scoped>
-.theme-btn {
+.rpg-btn {
   background: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  padding: 0.5rem 1rem;
+  border: 2px solid var(--border-bright);
+  color: var(--text-secondary);
+  font-family: var(--font-pixel);
+  font-size: 0.45rem;
+  padding: 0.5rem 0.8rem;
   cursor: pointer;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  margin-right: 1rem;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: border-color 0.12s;
 }
-.theme-btn:hover {
-  border-color: var(--accent-color);
+
+.rpg-btn:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+}
+
+.rpg-btn:active {
+  transform: translateY(1px);
+}
+
+.bracket {
+  color: var(--text-dim);
+}
+
+.theme-icon {
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+}
+
+.theme-label {
+  color: var(--accent-blue);
 }
 </style>

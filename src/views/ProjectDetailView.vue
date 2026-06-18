@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
 
-// Se recibe el parámetro :id de la URL directamente como una prop gracias a 'props: true' en el router
 const props = defineProps({
   id: {
     type: String,
@@ -12,7 +11,6 @@ const props = defineProps({
 
 const { currentLang } = useLanguage()
 
-// Base de datos local simulada para el detalle detallado de cada desarrollo
 const projectsDb = {
   xenobios: {
     es: { title: 'Xenobios - RPG 3D', scope: 'Arquitectura de videojuegos y WebGL', stack: 'React Three Fiber, Supabase', fullDesc: 'Desarrollo integral de un entorno de juego de rol en tres dimensiones. Implementación de lógicas complejas para los sistemas de combate por turnos, carga de recursos optimizada y persistencia de datos de personajes y estados de juego en tiempo real.' },
@@ -24,7 +22,6 @@ const projectsDb = {
   }
 }
 
-// Computada para obtener los datos correctos según la URL y el idioma del switch global
 const projectInfo = computed(() => {
   const slug = props.id.toLowerCase()
   return projectsDb[slug]?.[currentLang.value] || { title: 'Not Found', fullDesc: 'Project not found.' }
@@ -32,57 +29,193 @@ const projectInfo = computed(() => {
 </script>
 
 <template>
-  <div class="detail-container">
-    <router-link to="/" class="back-link">← Volver al Portfolio</router-link>
-    
-    <article v-if="projectInfo.title !== 'Not Found'" class="project-content">
-      <h1>{{ projectInfo.title }}</h1>
-      <p class="subtitle"><strong>Área:</strong> {{ projectInfo.scope }}</p>
-      <span class="tech-stack">{{ projectInfo.stack }}</span>
-      <p class="description">{{ projectInfo.fullDesc }}</p>
-    </article>
-    
-    <div v-else class="error-state">
-      <h1>Proyecto no encontrado</h1>
-      <p>El desarrollo que estás buscando no existe en los registros actuales.</p>
+  <div class="detail-dungeon">
+
+    <header class="detail-hud">
+      <router-link to="/" class="back-btn">◄ RETURN TO CAMP</router-link>
+      <span class="hud-label">◈ ITEM DETAILS</span>
+    </header>
+
+    <div class="detail-content">
+
+      <article v-if="projectInfo.title !== 'Not Found'" class="item-card">
+
+        <div class="item-header">
+          <div class="item-rarity">[ LEGENDARY ITEM ]</div>
+          <h1 class="item-title">{{ projectInfo.title }}</h1>
+        </div>
+
+        <div class="item-stats">
+          <div class="stat-row">
+            <span class="stat-label">◆ AREA</span>
+            <span class="stat-value">{{ projectInfo.scope }}</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">◆ STACK</span>
+            <span class="stat-value tech">{{ projectInfo.stack }}</span>
+          </div>
+        </div>
+
+        <div class="desc-box">
+          <div class="desc-header">[ ITEM DESCRIPTION ]</div>
+          <p class="desc-text">{{ projectInfo.fullDesc }}</p>
+        </div>
+
+      </article>
+
+      <div v-else class="error-card">
+        <div class="error-title">[ ERROR 404 ]</div>
+        <p class="error-desc">This item does not exist in the database.</p>
+        <router-link to="/" class="back-btn">◄ RETURN TO CAMP</router-link>
+      </div>
+
     </div>
   </div>
 </template>
 
 <style scoped>
-.detail-container {
-  max-width: 800px;
-  margin: 4rem auto;
-  padding: 0 2rem;
-  font-family: system-ui, sans-serif;
+.detail-dungeon {
+  min-height: 100vh;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
 }
-.back-link {
-  color: #42b883;
-  text-decoration: none;
-  font-weight: bold;
-  display: inline-block;
+
+.detail-hud {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-main);
+  border-bottom: 2px solid var(--border-bright);
+  padding: 0.8rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 2rem;
 }
-.project-content h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
-  color: #2c3e50;
+
+.back-btn {
+  font-family: var(--font-pixel);
+  font-size: 0.42rem;
+  color: var(--accent-green);
+  text-decoration: none;
+  text-shadow: var(--glow-green);
+  letter-spacing: 1px;
+  transition: color 0.12s, text-shadow 0.12s;
 }
-.subtitle {
-  color: #666;
+
+.back-btn:hover {
+  color: var(--accent-gold);
+  text-shadow: var(--glow-gold);
+}
+
+.hud-label {
+  font-family: var(--font-pixel);
+  font-size: 0.42rem;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+}
+
+.item-card {
+  border: 3px solid var(--accent-gold);
+  background: var(--bg-card);
+  box-shadow: var(--glow-gold), inset 0 0 40px rgba(255, 215, 0, 0.02);
+  overflow: hidden;
+}
+
+.item-header {
+  background: var(--bg-card-alt);
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--border-bright);
+}
+
+.item-rarity {
+  font-family: var(--font-pixel);
+  font-size: 0.38rem;
+  color: var(--accent-gold);
+  text-shadow: var(--glow-gold);
+  margin-bottom: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.item-title {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.item-stats {
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.stat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.stat-label {
+  font-family: var(--font-pixel);
+  font-size: 0.38rem;
+  color: var(--accent-gold);
+  min-width: 80px;
+  padding-top: 0.3rem;
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-family: var(--font-rpg);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.stat-value.tech {
+  color: var(--accent-blue);
+}
+
+.desc-box {
+  padding: 1.5rem;
+}
+
+.desc-header {
+  font-family: var(--font-pixel);
+  font-size: 0.36rem;
+  color: var(--text-dim);
+  letter-spacing: 2px;
   margin-bottom: 1rem;
 }
-.tech-stack {
-  background-color: #f4f4f4;
-  padding: 0.4rem 0.8rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-family: monospace;
+
+.desc-text {
+  font-family: var(--font-rpg);
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
 }
-.description {
-  margin-top: 2rem;
-  line-height: 1.8;
-  font-size: 1.1rem;
-  color: #333;
+
+.error-card {
+  border: 3px solid var(--accent-red);
+  background: var(--bg-card);
+  padding: 2rem;
+  text-align: center;
+}
+
+.error-title {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--accent-red);
+  margin-bottom: 1rem;
+}
+
+.error-desc {
+  font-family: var(--font-rpg);
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
 }
 </style>

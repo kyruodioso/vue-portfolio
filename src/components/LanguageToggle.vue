@@ -1,37 +1,65 @@
 <script setup>
 import { useLanguage } from '../composables/useLanguage'
+import { useFlash } from '../composables/useFlash'
 
-// Se desestructura el estado y la función de cambio de idioma desde el composable
 const { currentLang, toggleLanguage } = useLanguage()
+const { triggerFlash } = useFlash()
+
+function handleToggle() {
+  triggerFlash(toggleLanguage)
+}
 </script>
 
 <template>
-  <button @click="toggleLanguage" class="lang-btn">
-    <span :class="{ active: currentLang === 'es' }">ES</span>
-    <span class="separator">|</span>
-    <span :class="{ active: currentLang === 'en' }">EN</span>
+  <button @click="handleToggle" class="rpg-btn">
+    <span class="bracket">[</span>
+    <span :class="['lang-opt', { active: currentLang === 'es' }]">ES</span>
+    <span class="sep">/</span>
+    <span :class="['lang-opt', { active: currentLang === 'en' }]">EN</span>
+    <span class="bracket">]</span>
   </button>
 </template>
 
 <style scoped>
-.lang-btn {
-  background: transparent;
-  border: 1px solid #ccc;
-  border-radius: 20px;
-  padding: 0.5rem 1rem;
+.rpg-btn {
+  background: var(--bg-card);
+  border: 2px solid var(--border-bright);
+  color: var(--text-secondary);
+  font-family: var(--font-pixel);
+  font-size: 0.45rem;
+  padding: 0.5rem 0.8rem;
   cursor: pointer;
-  font-weight: bold;
-  color: #666;
-  transition: all 0.2s ease;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: border-color 0.12s;
 }
-.lang-btn:hover {
-  border-color: #42b883;
+
+.rpg-btn:hover {
+  border-color: var(--accent-gold);
+  box-shadow: var(--glow-gold);
 }
-.active {
-  color: #42b883;
+
+.rpg-btn:active {
+  transform: translateY(1px);
 }
-.separator {
-  margin: 0 0.5rem;
-  color: #ccc;
+
+.bracket {
+  color: var(--text-dim);
+}
+
+.sep {
+  color: var(--border-bright);
+}
+
+.lang-opt {
+  color: var(--text-secondary);
+  transition: color 0.12s;
+}
+
+.lang-opt.active {
+  color: var(--accent-gold);
+  text-shadow: var(--glow-gold);
 }
 </style>
